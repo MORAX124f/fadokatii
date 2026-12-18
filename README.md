@@ -14,7 +14,6 @@ fadokatii/
 ├── app.py               Flask app — edit the message and titles at the top
 ├── requirements.txt     Flask + gunicorn
 ├── Procfile             start command for Heroku-style hosts
-├── render.yaml          one-click Render blueprint
 ├── templates/index.html
 ├── static/
 │   ├── css/style.css    layout, vinyl, envelope, letter
@@ -60,10 +59,13 @@ Then open http://localhost:5000. To see it on your phone on the same Wi-Fi, open
 
 1. Put this `fadokatii` folder in a GitHub repository (it must be the repository root, or set
    *Root Directory* to `fadokatii` in Render).
-2. Go to https://dashboard.render.com → **New** → **Blueprint**, pick the repository.
-   Render reads `render.yaml` and creates the web service.
-   (Or **New → Web Service**, Runtime *Python 3*, Build `pip install -r requirements.txt`,
-   Start `gunicorn app:app --bind 0.0.0.0:$PORT`.)
+2. Go to https://dashboard.render.com → **New** → **Web Service**, connect GitHub and pick the
+   repository. Fill in:
+   - **Runtime:** Python 3
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60`
+   - **Instance Type:** Free
+   Then click **Create Web Service**.
 3. Wait for the deploy to turn green. Your link is `https://fadokatii.onrender.com`
    (or similar, shown at the top of the service page). Send that link to Fadak ♡
 
