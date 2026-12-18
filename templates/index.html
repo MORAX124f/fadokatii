@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14040b">
+  <meta name="description" content="{{ subtitle }}">
+  <title>{{ title }}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f4a6c0' d='M16 28s-11-6.7-11-15a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 8.3-11 15-11 15z'/%3E%3C/svg%3E">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/ArefRuqaa-700-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}?v={{ v }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ v }}">
+</head>
+<body class="is-veiled">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="halo" aria-hidden="true"></div>
+  <canvas id="bouquet" role="img" aria-label="باقة زنابق وردية وبيضاء مع فراشة زرقاء"></canvas>
+
+  <header class="masthead">
+    <h1 class="title">{{ title }}</h1>
+    <p class="subtitle" dir="ltr">{{ subtitle }}</p>
+  </header>
+
+  <!-- Vinyl player -->
+  <div class="player" id="player" data-state="paused" dir="ltr">
+    <button class="deck" id="playToggle" type="button" aria-label="Play music" aria-pressed="false">
+      <span class="disc" id="disc">
+        <span class="grooves"></span>
+        <span class="label"><span class="label-text">♡</span><span class="spindle"></span></span>
+      </span>
+      <span class="sheen"></span>
+      <span class="arm"><span class="arm-head"></span></span>
+      <span class="control" aria-hidden="true">
+        <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+      </span>
+    </button>
+    <div class="track">
+      <span class="track-title">{{ song_title }}</span>
+      <span class="track-artist">{{ song_artist }}</span>
+      <span class="track-hint" id="trackHint">tap the record to play ♪</span>
+    </div>
+  </div>
+  <audio id="music" src="{{ url_for('static', filename='audio/music.m4a') }}" preload="auto" loop playsinline
+         data-title="{{ song_title }}" data-artist="{{ song_artist }}"></audio>
+
+  <div class="cta">
+    <button class="open-letter" id="openLetter" type="button"><span>افتحي رسالتي ♡</span></button>
+  </div>
+
+  <footer class="footer" dir="ltr">{{ footer }}</footer>
+
+  <!-- Letter -->
+  <div class="letter-layer" id="letterLayer" hidden>
+    <div class="letter-backdrop" data-close></div>
+    <div class="envelope" aria-hidden="true">
+      <div class="env-back"></div>
+      <div class="env-paper"></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">♡</div>
+    </div>
+    <article class="letter" role="dialog" aria-modal="true" aria-labelledby="letterGreeting">
+      <span class="petal-mark" aria-hidden="true"></span>
+      <h2 class="letter-greeting" id="letterGreeting">{{ greeting }}</h2>
+      <p class="letter-message" id="letterMessage">{{ message }}</p>
+      <p class="letter-sign">{{ signature }}</p>
+      <button class="letter-close" type="button" data-close aria-label="إغلاق">×</button>
+    </article>
+  </div>
+
+  <!-- Opening -->
+  <div class="veil" id="veil">
+    <div class="veil-inner">
+      <p class="veil-kicker" dir="ltr">for Fadak</p>
+      <h2 class="veil-title">{{ title }}</h2>
+      <p class="veil-sub" dir="ltr">{{ subtitle }}</p>
+      <button class="veil-enter" id="enter" type="button">افتحي هديتچ ♡</button>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">هذه الهدية تحتاج JavaScript ♡</p></noscript>
+  <script src="{{ url_for('static', filename='js/bouquet.js') }}?v={{ v }}" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v={{ v }}" defer></script>
+</body>
+</html>
