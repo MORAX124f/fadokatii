@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14040b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>فدوكتي ♡</title>
+  <style>
+    @font-face { font-family: "Aref Ruqaa"; font-weight: 700; src: url(ArefRuqaa-700-arabic.woff2) format("woff2") }
+    * { box-sizing: border-box; margin: 0 }
+    body { font-weight: 700; min-height: 100svh; display: grid; place-items: center; background: #14040b; color: #fff;
+           font-family: "Aref Ruqaa", serif; overflow: hidden }
+    video { width: 100vw; height: 100svh; object-fit: contain; background: #14040b }
+    #veil { position: fixed; inset: 0; display: grid; place-content: end center; justify-items: center; gap: 16px; padding: 24px 24px 9svh;
+            text-align: center; background: linear-gradient(#14040b22, #14040b44 45%, #14040bd9 80%), url(poster.jpg) 78% center/cover; transition: opacity 1s }
+    #veil.gone { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 1s, visibility 0s 1s }
+    h1 { font-size: clamp(48px, 12vw, 104px); font-weight: 700; color: #ffc4da; line-height: 1.5 }
+    button { font: 700 clamp(20px, 5vw, 28px)/1.6 "Aref Ruqaa", serif; color: #4a1029; background: #ffd3e2; border: 0;
+             border-radius: 999px; padding: 10px 40px; cursor: pointer }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 4px }
+    @media (prefers-reduced-motion: reduce) { #veil, #veil.gone { transition: none } }
+  </style>
+</head>
+<body>
+  <video id="film" src="fadak.mp4" poster="poster.jpg" preload="auto" controls playsinline></video>
+  <div id="veil">
+    <h1>فدوكتي...</h1>
+    <button id="open" type="button">افتحي هديتچ ♡</button>
+  </div>
+  <script>
+    const film = document.getElementById("film"), veil = document.getElementById("veil");
+    // sound may only start from a tap, so the button starts the film itself
+    document.getElementById("open").onclick = () => { veil.classList.add("gone"); film.play().catch(() => {}); film.focus(); };
+  </script>
+</body>
+</html>
